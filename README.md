@@ -144,7 +144,7 @@ Agent 程序入口见[工具目录](docs/tool_catalog.json)与[调用和交接�
     - **任意子窗口 von Mangoldt − 素数权修正**：**`window_correction_le`**（$4\le n$、任意 $W\subseteq\{0,\dots,n\}$ 上 $\sum_{m\in W}\Lambda(m)\Lambda(n-m)-\sum_{m\in W}w(m)w(n-m)\le 4\sqrt{n}(\log n)^2$，其中 $w(k)=\log k$ 当 $k$ 为素数、否则 $0$）与窗口冻结版 **`window_correction_ico_le`**（$[n/2,\,n/2+n/8)$ 上常数 $8$）。
     - **方法**：把真素数幂污染权 $f(k)=[\operatorname{IsPrimePow}(k)\wedge\neg\operatorname{Prime}(k)]\,\Lambda(k)$ 逐项拆分（$\Lambda-w=f$），两个窗口和都被全域和 $\sum_{k\le n}f(k)=\psi(n)-\theta(n)\le 2\sqrt{n}\log n$ 优控，故总差 $\le 4\sqrt{n}(\log n)^2$；无任何 Goldbach 输入。比平台 `ProperPowerCorrection` 的 $C\sqrt{n}(\log n)^3$ 少一个 $\log$，并把 `PlancherelMellinPrimeKit.mangoldtConv_le_primePairCount` 的全域修剪局部化到任意子窗口。
 
-22. **[`lean/GoldbachCircleToolkit/SixMassTruncationKit.lean`](./lean/GoldbachCircleToolkit/SixMassTruncationKit.lean)**（161 行，独立原创，纯 Mathlib，静态守卫洁净）
+22. **[`lean/GoldbachCircleToolkit/SixMassTruncationKit.lean`](./lean/GoldbachCircleToolkit/SixMassTruncationKit.lean)**（194 行，独立原创，纯 Mathlib，静态守卫洁净）
     - **六幂截断的质量与计数损失**：**`mass_le_six_mul`**（六项指数都 `≤ L-1` 时 $\sum_i 2^{a_i+1}\le 6\cdot 2^L$，全取 `L-1` 时取等）、**`exists_fin_mass_le_rpow`**（指数取在 `Fin (truncLen ε N)` 里时总和 $\le N^{\varepsilon}$，显式阈值 `max 2 (⌈6^(2/ε)⌉ + 1)`）、**`card_trunc_tuples`**（可采纳元组 `(L+1)^6`）与 **`truncation_loss_le`**（截断丢弃的元组数 $\le 6(A+1)^5(A-L)$）。
     - **方法**：常数 6 用半指数吸收——`L ≤ (ε/2)·log₂N` 给出 `6·2^L ≤ 6·N^(ε/2) ≤ N^ε`，条件恰为 $N\ge 6^{2/\varepsilon}$；计数损失是六次幂之差按 $x^5+\cdots+y^5$ 分解后逐项优控。不含任何解析估计，也不含 GRH 输入。
 
