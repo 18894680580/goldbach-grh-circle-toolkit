@@ -47,6 +47,7 @@ import GoldbachCircleToolkit.ExplicitChebyshevMertensKit
 import GoldbachCircleToolkit.OscillatoryIntegralSmoothingKit
 import GoldbachCircleToolkit.WeilDispersionKit
 import GoldbachCircleToolkit.WindowCorrectionKit
+import GoldbachCircleToolkit.SixMassTruncationKit
 
 namespace GoldbachCircleToolkitExamples
 
@@ -594,5 +595,11 @@ theorem windowCorrectionDemo (n : ℕ) (hn : 4 ≤ n) :
           (if Nat.Prime (n - m) then Real.log ((n - m : ℕ) : ℝ) else 0)) ≤
       (4 : ℝ) * √(n : ℝ) * (Real.log (n : ℝ)) ^ (2 : ℕ) :=
   window_correction_le n hn (Finset.range (n + 1)) le_rfl
+
+/-- Example 22: Six-power truncation (`SixMassTruncationKit`): if all six exponents are `2`,
+they stay below the truncation length `3`, so the lacunary mass is at most `6 * 2 ^ 3`. -/
+theorem sixMassTruncationDemo :
+    (∑ _i : Fin 6, 2 ^ (2 + 1)) ≤ 6 * 2 ^ 3 :=
+  mass_le_six_mul (fun _ => 2) 3 (fun _ => by norm_num)
 
 end GoldbachCircleToolkitExamples
